@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сортировка методом вставок</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        input {
+            width: 300px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Сортировка методом вставок</h1>
+
+    <p>Введите числа через запятую:</p>
+    <input type="text" id="arrayInput" value="9,5,1,4,3">
+
+    <br>
+    <button onclick="insertionSort()">Сортировать</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        function insertionSort() {
+            let input = document.getElementById("arrayInput").value;
+            let arr = input.split(',').map(Number);
+
+            for (let i = 1; i < arr.length; i++) {
+                let key = arr[i];
+                let j = i - 1;
+
+                while (j >= 0 && arr[j] > key) {
+                    arr[j + 1] = arr[j];
+                    j--;
+                }
+                arr[j + 1] = key;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Отсортированный массив: " + arr.join(", ");
+        }
+    </script>
+
+</body>
+</html>
